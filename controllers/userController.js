@@ -40,7 +40,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
 
 
-//@desc Register a User
+//@desc Login a User
 //@route POST /api/users/login
 //@access public
 const loginUser = asyncHandler(async (req, res) => {

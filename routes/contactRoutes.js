@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-// const { validateToken } = require("../middleware/validateTokenHandler");
+const validateToken = require("../middleware/validateTokenHandler");
 const {
   getContacts,
   createContact,
@@ -16,7 +16,7 @@ const {
 // router.route("/").get(getContacts);
 // router.route("/").post(createContact);
 
-// router.use(validateToken)
+router.use(validateToken)
 router.route("/").get(getContacts).post(createContact);
 
 // router.route("/:id").get(getContact);
