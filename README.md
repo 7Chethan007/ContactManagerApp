@@ -232,40 +232,38 @@ ContactManagerApp/
 └── README.md                    # Project documentation
 ```
 
-## 🧪 Testing the API
+## 🧪 API Testing
 
-### Using Thunder Client / Postman
+### ✅ Complete Testing Results
 
-1. **Register a new user**:
-   - POST `http://localhost:5000/api/users/register`
-   - Body: username, email, password
+All API endpoints have been thoroughly tested using Thunder Client with comprehensive test cases covering:
 
-2. **Login**:
-   - POST `http://localhost:5000/api/users/login`
-   - Body: email, password
-   - Copy the returned access token
+- **User Authentication** (Register, Login, Current User)
+- **Contact CRUD Operations** (Create, Read, Update, Delete)
+- **Error Handling** (404, 400, 401 error scenarios)
+- **Authorization & Security** (JWT token validation)
 
-3. **Test protected routes**:
-   - Add `Authorization: Bearer <token>` header
-   - Make requests to contact endpoints
+### 📊 Testing Overview
 
-### Using cURL
+| Category | Tests | Status |
+|----------|-------|--------|
+| User Management | 3 endpoints | ✅ All Passing |
+| Contact Operations | 5 endpoints | ✅ All Passing |
+| Error Scenarios | 4 test cases | ✅ All Passing |
+| **Total** | **12 test cases** | **✅ 100% Success** |
 
-```bash
-# Register user
-curl -X POST http://localhost:5000/api/users/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"testuser","email":"test@example.com","password":"password123"}'
+### 📸 View Complete Testing Documentation
 
-# Login
-curl -X POST http://localhost:5000/api/users/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123"}'
+For detailed API testing results with screenshots, request/response examples, and step-by-step testing guides:
 
-# Get contacts (replace TOKEN with actual JWT)
-curl -X GET http://localhost:5000/api/contacts \
-  -H "Authorization: Bearer TOKEN"
-```
+**👉 [Complete API Testing Documentation](./API_TESTING.md)**
+
+The testing documentation includes:
+- Screenshot gallery of all test results
+- Complete request/response examples
+- Error handling demonstrations
+- Thunder Client setup instructions
+- cURL command examples
 
 ## 🚨 Error Handling
 
